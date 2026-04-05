@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Horizontal Drag Scroll Demo</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f7fa;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        p {
+            color: #4a5568;
+            margin-bottom: 2rem;
+        }
+        /* Стили навигации */
+        .navigation {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            white-space: nowrap;
+            overflow-x: hidden;
+            padding: 0.5rem 0;
+            scroll-behavior: smooth;
+        }
+        .navigation a {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            margin: 0 0.25rem;
+            text-decoration: none;
+            color: #2d3748;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        .navigation a:hover {
+            background: #edf2f7;
+        }
+        .navigation a.active {
+            background: #3182ce;
+            color: white;
+        }
+        /* Стиль для активного пункта при центрировании */
+        .info {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        button {
+            background: #2c5282;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        button:hover {
+            background: #2b6cb0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Горизонтальная прокрутка с перетаскиванием</h1>
+    <p>Уменьшите окно браузера до ширины менее 1300px, чтобы активировать drag-to-scroll.</p>
+
+    <div class="navigation">
+        <a href="#" class="active">Главная</a>
+        <a href="#">О нас</a>
+        <a href="#">Услуги</a>
+        <a href="#">Проекты</a>
+        <a href="#">Блог</a>
+        <a href="#">Контакты</a>
+        <a href="#">Партнёры</a>
+        <a href="#">Поддержка</a>
+        <a href="#">Портфолио</a>
+        <a href="#">Вакансии</a>
+        <a href="#">FAQ</a>
+    </div>
+
+    <div class="info">
+        <button id="centerBtn">Центрировать активный элемент</button>
+        <button id="destroyBtn">Уничтожить плагин</button>
+        <button id="initBtn">Инициализировать заново</button>
+        <p>Активный элемент: <strong>Главная</strong> (класс .active). При включении режима (<1300px) он автоматически центрируется.</p>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="../dist/jquery.horizontal-drag-scroll.js"></script>
+<script>
+    $(document).ready(function() {
+        // Инициализация плагина
+        $('.navigation').horizontalDragScroll({
+            breakpoint: 1300,
+            axis: 'x',
+            centerActiveOnEnable: true,
+            activeSelector: '.active',
+            smoothScroll: true,
+            enableTouch: true
+        });
+
+        // Ручное центрирование при клике
+        $('#centerBtn').on('click', function() {
+            $('.navigation').horizontalDragScroll('centerActive');
+        });
+
+        // Уничтожение плагина
+        $('#destroyBtn').on('click', function() {
+            $('.navigation').horizontalDragScroll('destroy');
+        });
+
+        // Повторная инициализация
+        $('#initBtn').on('click', function() {
+            $('.navigation').horizontalDragScroll({
+                breakpoint: 1300,
+                centerActiveOnEnable: true,
+                smoothScroll: true
+            });
+        });
+
+        // Демо: смена активного элемента по клику
+        $('.navigation a').on('click', function(e) {
+            e.preventDefault();
+            $('.navigation a').removeClass('active');
+            $(this).addClass('active');
+            // После смены активного элемента можно заново отцентрировать
+            $('.navigation').horizontalDragScroll('centerActive');
+        });
+    });
+</script>
+</body>
+</html>
